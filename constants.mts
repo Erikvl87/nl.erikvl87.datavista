@@ -5,6 +5,7 @@ export enum DATA_TYPE_IDS {
 	TEXT = "text",
 	STATUS = "status",
 	COUNTDOWN = "countdown",
+	TIMELINE = "timeline",
 }
 
 export enum WIDGET_TYPE_IDS {

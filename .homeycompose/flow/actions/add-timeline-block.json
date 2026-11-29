@@ -1,0 +1,92 @@
+{
+	"title": {
+		"en": "Add timeline block",
+		"nl": "Voeg tijdlijnblok toe"
+	},
+	"titleFormatted": {
+		"en": "[Timeline] Add block to [[identifier]] from [[start]] to [[end]] with label [[label]], color [[color]], value [[value]], value 2 [[value2]] and note [[note]]",
+		"nl": "[Tijdlijn] Voeg blok toe aan [[identifier]] van [[start]] tot [[end]] met label [[label]], kleur [[color]], waarde [[value]], waarde 2 [[value2]] en notitie [[note]]"
+	},
+	"hint": {
+		"en": "Add a block to a timeline for the Timeline widget. Where it overlaps existing blocks, the new block replaces them, so running the card again for the same period updates it. Without an end, the block lasts until the next block starts. Times use ISO 8601 (YYYY-MM-DDTHH:MM, optionally with Z or an offset) and accept flow tokens. Without a color, the widget picks a fixed color per label. Blocks that ended more than 7 days ago are removed.",
+		"nl": "Voeg een blok toe aan een tijdlijn voor de Tijdlijn-widget. Waar het blok bestaande blokken overlapt, vervangt het die, dus de kaart opnieuw draaien voor dezelfde periode werkt die bij. Zonder eindtijd duurt het blok tot het volgende blok begint. Tijden in ISO 8601 (JJJJ-MM-DDTUU:MM, eventueel met Z of tijdzone) en flow-tokens zijn toegestaan. Zonder kleur kiest de widget een vaste kleur per label. Blokken die langer dan 7 dagen geleden zijn afgelopen, worden verwijderd."
+	},
+	"args": [
+		{
+			"type": "text",
+			"name": "identifier",
+			"placeholder": {
+				"en": "identifier"
+			}
+		},
+		{
+			"type": "text",
+			"name": "start",
+			"title": {
+				"en": "Start (ISO 8601)",
+				"nl": "Begin (ISO 8601)"
+			},
+			"placeholder": {
+				"en": "YYYY-MM-DDTHH:MM",
+				"nl": "JJJJ-MM-DDTUU:MM"
+			}
+		},
+		{
+			"type": "text",
+			"name": "end",
+			"title": {
+				"en": "End (optional)",
+				"nl": "Einde (optioneel)"
+			},
+			"placeholder": {
+				"en": "YYYY-MM-DDTHH:MM",
+				"nl": "JJJJ-MM-DDTUU:MM"
+			},
+			"required": false
+		},
+		{
+			"type": "text",
+			"name": "label",
+			"title": {
+				"en": "Label",
+				"nl": "Label"
+			}
+		},
+		{
+			"type": "color",
+			"name": "color",
+			"title": {
+				"en": "Color (optional)",
+				"nl": "Kleur (optioneel)"
+			},
+			"required": false
+		},
+		{
+			"type": "number",
+			"name": "value",
+			"title": {
+				"en": "Value (optional)",
+				"nl": "Waarde (optioneel)"
+			},
+			"required": false
+		},
+		{
+			"type": "number",
+			"name": "value2",
+			"title": {
+				"en": "Value 2 (optional)",
+				"nl": "Waarde 2 (optioneel)"
+			},
+			"required": false
+		},
+		{
+			"type": "text",
+			"name": "note",
+			"title": {
+				"en": "Note (optional)",
+				"nl": "Notitie (optioneel)"
+			},
+			"required": false
+		}
+	]
+}

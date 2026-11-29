@@ -113,6 +113,99 @@
     "actions": [
       {
         "title": {
+          "en": "Add timeline block",
+          "nl": "Voeg tijdlijnblok toe"
+        },
+        "titleFormatted": {
+          "en": "[Timeline] Add block to [[identifier]] from [[start]] to [[end]] with label [[label]], color [[color]], value [[value]], value 2 [[value2]] and note [[note]]",
+          "nl": "[Tijdlijn] Voeg blok toe aan [[identifier]] van [[start]] tot [[end]] met label [[label]], kleur [[color]], waarde [[value]], waarde 2 [[value2]] en notitie [[note]]"
+        },
+        "hint": {
+          "en": "Add a block to a timeline for the Timeline widget. Where it overlaps existing blocks, the new block replaces them, so running the card again for the same period updates it. Without an end, the block lasts until the next block starts. Times use ISO 8601 (YYYY-MM-DDTHH:MM, optionally with Z or an offset) and accept flow tokens. Without a color, the widget picks a fixed color per label. Blocks that ended more than 7 days ago are removed.",
+          "nl": "Voeg een blok toe aan een tijdlijn voor de Tijdlijn-widget. Waar het blok bestaande blokken overlapt, vervangt het die, dus de kaart opnieuw draaien voor dezelfde periode werkt die bij. Zonder eindtijd duurt het blok tot het volgende blok begint. Tijden in ISO 8601 (JJJJ-MM-DDTUU:MM, eventueel met Z of tijdzone) en flow-tokens zijn toegestaan. Zonder kleur kiest de widget een vaste kleur per label. Blokken die langer dan 7 dagen geleden zijn afgelopen, worden verwijderd."
+        },
+        "args": [
+          {
+            "type": "text",
+            "name": "identifier",
+            "placeholder": {
+              "en": "identifier"
+            }
+          },
+          {
+            "type": "text",
+            "name": "start",
+            "title": {
+              "en": "Start (ISO 8601)",
+              "nl": "Begin (ISO 8601)"
+            },
+            "placeholder": {
+              "en": "YYYY-MM-DDTHH:MM",
+              "nl": "JJJJ-MM-DDTUU:MM"
+            }
+          },
+          {
+            "type": "text",
+            "name": "end",
+            "title": {
+              "en": "End (optional)",
+              "nl": "Einde (optioneel)"
+            },
+            "placeholder": {
+              "en": "YYYY-MM-DDTHH:MM",
+              "nl": "JJJJ-MM-DDTUU:MM"
+            },
+            "required": false
+          },
+          {
+            "type": "text",
+            "name": "label",
+            "title": {
+              "en": "Label",
+              "nl": "Label"
+            }
+          },
+          {
+            "type": "color",
+            "name": "color",
+            "title": {
+              "en": "Color (optional)",
+              "nl": "Kleur (optioneel)"
+            },
+            "required": false
+          },
+          {
+            "type": "number",
+            "name": "value",
+            "title": {
+              "en": "Value (optional)",
+              "nl": "Waarde (optioneel)"
+            },
+            "required": false
+          },
+          {
+            "type": "number",
+            "name": "value2",
+            "title": {
+              "en": "Value 2 (optional)",
+              "nl": "Waarde 2 (optioneel)"
+            },
+            "required": false
+          },
+          {
+            "type": "text",
+            "name": "note",
+            "title": {
+              "en": "Note (optional)",
+              "nl": "Notitie (optioneel)"
+            },
+            "required": false
+          }
+        ],
+        "id": "add-timeline-block"
+      },
+      {
+        "title": {
           "en": "Set boolean",
           "nl": "Zet boolean"
         },
@@ -724,6 +817,42 @@
           }
         ],
         "id": "set-text"
+      },
+      {
+        "title": {
+          "en": "Set timeline",
+          "nl": "Zet tijdlijn"
+        },
+        "titleFormatted": {
+          "en": "[Timeline] Set timeline [[identifier]] to blocks [[blocks]]",
+          "nl": "[Tijdlijn] Zet tijdlijn [[identifier]] op blokken [[blocks]]"
+        },
+        "hint": {
+          "en": "Replace a whole timeline for the Timeline widget, from JSON. Meant for scripts and advanced flows. Use an array of blocks like [{\"start\": \"2026-12-01T14:00\", \"end\": \"2026-12-01T16:00\", \"label\": \"Charging\", \"color\": \"#1e90ff\", \"value\": 80, \"note\": \"€0.21\"}], or an object {\"blocks\": [...], \"valueName\": \"Battery\", \"valueUnit\": \"%\", \"value2Name\": \"Price\", \"value2Unit\": \"€\"}. A block can have a second number in value2, shown as a second line. Only start and label are required. Without end, a block lasts until the next one starts. Times without Z or an offset are read in Homey's timezone.",
+          "nl": "Vervang een hele tijdlijn voor de Tijdlijn-widget, vanuit JSON. Bedoeld voor scripts en geavanceerde flows. Gebruik een lijst met blokken zoals [{\"start\": \"2026-12-01T14:00\", \"end\": \"2026-12-01T16:00\", \"label\": \"Laden\", \"color\": \"#1e90ff\", \"value\": 80, \"note\": \"€0,21\"}], of een object {\"blocks\": [...], \"valueName\": \"Accu\", \"valueUnit\": \"%\", \"value2Name\": \"Prijs\", \"value2Unit\": \"€\"}. Een blok kan een tweede getal hebben in value2, getoond als tweede lijn. Alleen start en label zijn verplicht. Zonder end duurt een blok tot het volgende begint. Tijden zonder Z of tijdzone gelden in de tijdzone van Homey."
+        },
+        "args": [
+          {
+            "type": "text",
+            "name": "identifier",
+            "placeholder": {
+              "en": "identifier"
+            }
+          },
+          {
+            "type": "text",
+            "name": "blocks",
+            "title": {
+              "en": "Blocks (JSON)",
+              "nl": "Blokken (JSON)"
+            },
+            "placeholder": {
+              "en": "[{\"start\": \"2026-12-01T14:00\", \"label\": \"Charging\"}]",
+              "nl": "[{\"start\": \"2026-12-01T14:00\", \"label\": \"Laden\"}]"
+            }
+          }
+        ],
+        "id": "set-timeline"
       }
     ]
   },
@@ -4450,6 +4579,343 @@
         }
       },
       "id": "status-badge"
+    },
+    "timeline": {
+      "name": {
+        "en": "Timeline",
+        "nl": "Tijdlijn"
+      },
+      "height": 150,
+      "transparent": true,
+      "settings": [
+        {
+          "id": "datasource1",
+          "type": "autocomplete",
+          "title": {
+            "en": "Timeline 1",
+            "nl": "Tijdlijn 1"
+          }
+        },
+        {
+          "id": "overwriteName1",
+          "type": "text",
+          "title": {
+            "en": "Name 1 (optional)",
+            "nl": "Naam 1 (optioneel)"
+          }
+        },
+        {
+          "id": "datasource2",
+          "type": "autocomplete",
+          "title": {
+            "en": "Timeline 2 (optional)",
+            "nl": "Tijdlijn 2 (optioneel)"
+          }
+        },
+        {
+          "id": "overwriteName2",
+          "type": "text",
+          "title": {
+            "en": "Name 2 (optional)",
+            "nl": "Naam 2 (optioneel)"
+          }
+        },
+        {
+          "id": "datasource3",
+          "type": "autocomplete",
+          "title": {
+            "en": "Timeline 3 (optional)",
+            "nl": "Tijdlijn 3 (optioneel)"
+          }
+        },
+        {
+          "id": "overwriteName3",
+          "type": "text",
+          "title": {
+            "en": "Name 3 (optional)",
+            "nl": "Naam 3 (optioneel)"
+          }
+        },
+        {
+          "id": "datasource4",
+          "type": "autocomplete",
+          "title": {
+            "en": "Timeline 4 (optional)",
+            "nl": "Tijdlijn 4 (optioneel)"
+          }
+        },
+        {
+          "id": "overwriteName4",
+          "type": "text",
+          "title": {
+            "en": "Name 4 (optional)",
+            "nl": "Naam 4 (optioneel)"
+          }
+        },
+        {
+          "id": "window",
+          "type": "dropdown",
+          "title": {
+            "en": "Time window",
+            "nl": "Tijdvenster"
+          },
+          "value": "auto",
+          "values": [
+            {
+              "id": "auto",
+              "title": {
+                "en": "Everything ahead",
+                "nl": "Alles wat komt"
+              }
+            },
+            {
+              "id": "6h",
+              "title": {
+                "en": "Next 6 hours",
+                "nl": "Komende 6 uur"
+              }
+            },
+            {
+              "id": "12h",
+              "title": {
+                "en": "Next 12 hours",
+                "nl": "Komende 12 uur"
+              }
+            },
+            {
+              "id": "24h",
+              "title": {
+                "en": "Next 24 hours",
+                "nl": "Komende 24 uur"
+              }
+            },
+            {
+              "id": "48h",
+              "title": {
+                "en": "Next 48 hours",
+                "nl": "Komende 48 uur"
+              }
+            },
+            {
+              "id": "7d",
+              "title": {
+                "en": "Next 7 days",
+                "nl": "Komende 7 dagen"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pastHours",
+          "type": "dropdown",
+          "title": {
+            "en": "Show the past",
+            "nl": "Toon het verleden"
+          },
+          "value": "1",
+          "values": [
+            {
+              "id": "0",
+              "title": {
+                "en": "No",
+                "nl": "Nee"
+              }
+            },
+            {
+              "id": "1",
+              "title": {
+                "en": "1 hour",
+                "nl": "1 uur"
+              }
+            },
+            {
+              "id": "3",
+              "title": {
+                "en": "3 hours",
+                "nl": "3 uur"
+              }
+            },
+            {
+              "id": "6",
+              "title": {
+                "en": "6 hours",
+                "nl": "6 uur"
+              }
+            },
+            {
+              "id": "12",
+              "title": {
+                "en": "12 hours",
+                "nl": "12 uur"
+              }
+            },
+            {
+              "id": "24",
+              "title": {
+                "en": "24 hours",
+                "nl": "24 uur"
+              }
+            }
+          ]
+        },
+        {
+          "id": "showValue",
+          "type": "checkbox",
+          "title": {
+            "en": "Show value line",
+            "nl": "Toon waardelijn"
+          },
+          "value": true
+        },
+        {
+          "id": "valueStyle",
+          "type": "dropdown",
+          "title": {
+            "en": "Value line",
+            "nl": "Waardelijn"
+          },
+          "hint": {
+            "en": "Steps: the value applies to the whole block, like a price or a setpoint. Line: the value is reached at the end of the block, like a battery or tank level.",
+            "nl": "Treden: de waarde geldt voor het hele blok, zoals een prijs of een instelling. Lijn: de waarde wordt aan het eind van het blok bereikt, zoals een accu- of tankniveau."
+          },
+          "value": "step",
+          "values": [
+            {
+              "id": "step",
+              "title": {
+                "en": "Steps",
+                "nl": "Treden"
+              }
+            },
+            {
+              "id": "line",
+              "title": {
+                "en": "Line",
+                "nl": "Lijn"
+              }
+            }
+          ]
+        },
+        {
+          "id": "yMin",
+          "type": "text",
+          "title": {
+            "en": "Value minimum",
+            "nl": "Waarde minimum"
+          },
+          "hint": {
+            "en": "Enter a number, or leave empty to determine it automatically",
+            "nl": "Voer een getal in, of laat leeg voor automatisch bepalen"
+          }
+        },
+        {
+          "id": "yMax",
+          "type": "text",
+          "title": {
+            "en": "Value maximum",
+            "nl": "Waarde maximum"
+          },
+          "hint": {
+            "en": "Enter a number, or leave empty to determine it automatically",
+            "nl": "Voer een getal in, of laat leeg voor automatisch bepalen"
+          }
+        },
+        {
+          "id": "showValue2",
+          "type": "checkbox",
+          "title": {
+            "en": "Show value line 2",
+            "nl": "Toon waardelijn 2"
+          },
+          "value": true
+        },
+        {
+          "id": "value2Style",
+          "type": "dropdown",
+          "title": {
+            "en": "Value line 2",
+            "nl": "Waardelijn 2"
+          },
+          "value": "step",
+          "values": [
+            {
+              "id": "step",
+              "title": {
+                "en": "Steps",
+                "nl": "Treden"
+              }
+            },
+            {
+              "id": "line",
+              "title": {
+                "en": "Line",
+                "nl": "Lijn"
+              }
+            }
+          ]
+        },
+        {
+          "id": "y2Min",
+          "type": "text",
+          "title": {
+            "en": "Value 2 minimum",
+            "nl": "Waarde 2 minimum"
+          },
+          "hint": {
+            "en": "Enter a number, or leave empty to determine it automatically",
+            "nl": "Voer een getal in, of laat leeg voor automatisch bepalen"
+          }
+        },
+        {
+          "id": "y2Max",
+          "type": "text",
+          "title": {
+            "en": "Value 2 maximum",
+            "nl": "Waarde 2 maximum"
+          },
+          "hint": {
+            "en": "Enter a number, or leave empty to determine it automatically",
+            "nl": "Voer een getal in, of laat leeg voor automatisch bepalen"
+          }
+        },
+        {
+          "id": "showLabels",
+          "type": "checkbox",
+          "title": {
+            "en": "Show labels in blocks",
+            "nl": "Toon labels in blokken"
+          },
+          "value": true
+        },
+        {
+          "id": "showLegend",
+          "type": "checkbox",
+          "title": {
+            "en": "Show legend",
+            "nl": "Toon legenda"
+          },
+          "value": true
+        }
+      ],
+      "api": {
+        "datasource": {
+          "method": "POST",
+          "path": "/datasource"
+        },
+        "getTimeAndLanguage": {
+          "method": "GET",
+          "path": "/getTimeAndLanguage"
+        },
+        "logMessage": {
+          "method": "POST",
+          "path": "/logMessage"
+        },
+        "logError": {
+          "method": "POST",
+          "path": "/logError"
+        }
+      },
+      "id": "timeline"
     },
     "toggle-switch": {
       "name": {

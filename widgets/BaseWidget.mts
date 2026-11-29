@@ -10,6 +10,7 @@ import DataVistaLogger from '../DataVistaLogger.mjs';
 import { TextData } from '../datavistasettings/TextSettings.mjs';
 import { StatusData } from '../datavistasettings/StatusSettings.mjs';
 import { CountdownData } from '../datavistasettings/CountdownSettings.mjs';
+import { TimelineData } from '../datavistasettings/TimelineSettings.mjs';
 import DeviceCache from '../common/DeviceCache.mjs';
 
 type DataVistaResolution = Resolution
@@ -51,6 +52,7 @@ type AutocompleteQueryOptions = {
 	includeStatus?: boolean;
 	includeDataPoints?: boolean;
 	includeCountdowns?: boolean;
+	includeTimelines?: boolean;
 	fromCapabilities?: boolean;
 	fromSettings?: boolean;
 	fromVariables?: boolean;
@@ -157,6 +159,19 @@ export class BaseWidget {
 							results.push({
 								name: countdownData.identifier,
 								description: `${DATAVISTA_APP_NAME} ${this.homey.__('countdown')} (→ ${countdownData.settings.endDatetime})`,
+								id: key,
+								type: 'advanced',
+								deviceName: DATAVISTA_APP_NAME,
+							});
+							break;
+						}
+						case DATA_TYPE_IDS.TIMELINE: {
+							if (!options.includeTimelines) break;
+							const timelineData: BaseSettings<TimelineData> = this.homey.settings.get(key);
+							const blockCount = timelineData.settings.blocks?.length ?? 0;
+							results.push({
+								name: timelineData.identifier,
+								description: `${DATAVISTA_APP_NAME} ${this.homey.__('timeline')} (${this.homey.__('timeline_blocks', { count: blockCount })})`,
 								id: key,
 								type: 'advanced',
 								deviceName: DATAVISTA_APP_NAME,

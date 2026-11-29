@@ -43,6 +43,7 @@ export class BaseWidgetApi {
 			range?: boolean;
 			datapoint?: boolean;
 			countdown?: boolean;
+			timeline?: boolean;
 		},
 	): boolean {
 		return app.isDataType(payload, options);

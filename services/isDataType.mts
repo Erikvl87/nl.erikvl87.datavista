@@ -17,6 +17,7 @@ export function isDataType(
 		range?: boolean;
 		datapoint?: boolean;
 		countdown?: boolean;
+		timeline?: boolean;
 	},
 ): boolean {
 	switch (payload.type) {
@@ -50,6 +51,7 @@ export function isDataType(
 			if (options.string && advanced.type === DATA_TYPE_IDS.TEXT) return true;
 			if (options.status && advanced.type === DATA_TYPE_IDS.STATUS) return true;
 			if (options.countdown && advanced.type === DATA_TYPE_IDS.COUNTDOWN) return true;
+			if (options.timeline && advanced.type === DATA_TYPE_IDS.TIMELINE) return true;
 			return false;
 		}
 		case 'insight': {
