@@ -86,3 +86,34 @@ The accepted formats are:
 | `YYYY-MM-DDTHH:MM:SS±HH:MM` | `2025-12-25T16:30:00+02:00` | Offset — converted to Homey's local timezone before storing |
 
 If no timezone suffix is included the value is stored as-is and interpreted as Homey's local time, so most tokens that produce a plain datetime string will work without any conversion.
+
+## Timeline
+
+These cards fill a timeline for the [Timeline](widgets/timeline.md) widget. A timeline is a list of blocks, each with a start, an optional end, a label, and optionally a color, up to two values and a note.
+
+### Set timeline
+
+Replaces the whole timeline with blocks given as JSON. This is the card for scripts and advanced flows that compute a plan at once.
+
+<FlowCard source="actions/set-timeline.json" />
+
+The JSON is either a list of blocks, or an object with the blocks and the name and unit of the value lines:
+
+```json
+{
+	"blocks": [
+		{ "start": "2026-12-01T01:00", "end": "2026-12-01T05:00", "label": "Charging", "color": "#1e90ff", "value": 95, "value2": 0.35 },
+		{ "start": "2026-12-01T05:00", "label": "Solar", "value": 60, "value2": 0.43, "note": "Sunny" }
+	],
+	"valueName": "Battery",
+	"valueUnit": "%",
+	"value2Name": "Price",
+	"value2Unit": "€"
+}
+```
+
+### Add timeline block
+
+Adds one block, for flows without scripts. Where the new block overlaps existing blocks, it replaces them for that period, so running the card again for the same period updates it. Without an end, the block lasts until the next block starts, which makes the card usable as a log: add a block with the current time and state whenever the state changes. Blocks that ended more than 7 days ago are removed.
+
+<FlowCard source="actions/add-timeline-block.json" />

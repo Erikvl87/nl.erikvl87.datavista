@@ -1,0 +1,35 @@
+{
+	"title": {
+		"en": "Set timeline",
+		"nl": "Zet tijdlijn"
+	},
+	"titleFormatted": {
+		"en": "[Timeline] Set timeline [[identifier]] to blocks [[blocks]]",
+		"nl": "[Tijdlijn] Zet tijdlijn [[identifier]] op blokken [[blocks]]"
+	},
+	"hint": {
+		"en": "Replace a whole timeline for the Timeline widget, from JSON. Meant for scripts and advanced flows. Use an array of blocks like [{\"start\": \"2026-12-01T14:00\", \"end\": \"2026-12-01T16:00\", \"label\": \"Charging\", \"color\": \"#1e90ff\", \"value\": 80, \"note\": \"€0.21\"}], or an object {\"blocks\": [...], \"valueName\": \"Battery\", \"valueUnit\": \"%\", \"value2Name\": \"Price\", \"value2Unit\": \"€\"}. A block can have a second number in value2, shown as a second line. Only start and label are required. Without end, a block lasts until the next one starts. Times without Z or an offset are read in Homey's timezone.",
+		"nl": "Vervang een hele tijdlijn voor de Tijdlijn-widget, vanuit JSON. Bedoeld voor scripts en geavanceerde flows. Gebruik een lijst met blokken zoals [{\"start\": \"2026-12-01T14:00\", \"end\": \"2026-12-01T16:00\", \"label\": \"Laden\", \"color\": \"#1e90ff\", \"value\": 80, \"note\": \"€0,21\"}], of een object {\"blocks\": [...], \"valueName\": \"Accu\", \"valueUnit\": \"%\", \"value2Name\": \"Prijs\", \"value2Unit\": \"€\"}. Een blok kan een tweede getal hebben in value2, getoond als tweede lijn. Alleen start en label zijn verplicht. Zonder end duurt een blok tot het volgende begint. Tijden zonder Z of tijdzone gelden in de tijdzone van Homey."
+	},
+	"args": [
+		{
+			"type": "text",
+			"name": "identifier",
+			"placeholder": {
+				"en": "identifier"
+			}
+		},
+		{
+			"type": "text",
+			"name": "blocks",
+			"title": {
+				"en": "Blocks (JSON)",
+				"nl": "Blokken (JSON)"
+			},
+			"placeholder": {
+				"en": "[{\"start\": \"2026-12-01T14:00\", \"label\": \"Charging\"}]",
+				"nl": "[{\"start\": \"2026-12-01T14:00\", \"label\": \"Laden\"}]"
+			}
+		}
+	]
+}

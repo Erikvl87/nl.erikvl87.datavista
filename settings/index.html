@@ -54,6 +54,11 @@
 				<span class="tab-label">Countdowns</span>
 				<span class="tab-badge" id="countdown-count">0</span>
 			</button>
+			<button class="tab tab-data" data-tab="timeline">
+				<span class="tab-icon" aria-hidden="true">📊</span>
+				<span class="tab-label">Timelines</span>
+				<span class="tab-badge" id="timeline-count">0</span>
+			</button>
 			<button class="tab tab-visual" data-tab="gauge">
 				<span class="tab-icon" aria-hidden="true">🎨</span>
 				<span class="tab-label">Gauge Visualizations</span>
@@ -94,6 +99,11 @@
 		<!-- Countdown Tab -->
 		<div id="countdown-container" class="tab-content">
 			<div class="content" id="countdown-content"></div>
+		</div>
+
+		<!-- Timeline Tab -->
+		<div id="timeline-container" class="tab-content">
+			<div class="content" id="timeline-content"></div>
 		</div>
 
 		<!-- Gauge Tab -->
@@ -203,6 +213,10 @@
 							<label>
 								<input type="checkbox" class="cleanup-type" value="countdown" checked>
 								<span>Countdowns</span>
+							</label>
+							<label>
+								<input type="checkbox" class="cleanup-type" value="timeline" checked>
+								<span>Timelines</span>
 							</label>
 							<span class="cleanup-type-heading">Visualizations</span>
 							<label>
@@ -357,6 +371,29 @@
 					<div class="input-group">
 						<label>Message:</label>
 						<input id="message-input" type="text" readonly />
+					</div>
+					<div class="input-group">
+						<label>Last Updated:</label>
+						<input id="last-updated-label" type="text" readonly />
+					</div>
+				</div>
+			</div>
+		</template>
+
+		<template id="timeline-template">
+			<div class="data-row">
+				<div class="data-row-header">
+					<div class="identifier-label"></div>
+					<button class="remove-button homey-button-danger-small">Remove</button>
+				</div>
+				<div class="data-field-row">
+					<div class="input-group">
+						<label>Blocks:</label>
+						<input id="block-count-input" type="text" readonly />
+					</div>
+					<div class="input-group">
+						<label>Period:</label>
+						<input id="period-input" type="text" readonly />
 					</div>
 					<div class="input-group">
 						<label>Last Updated:</label>

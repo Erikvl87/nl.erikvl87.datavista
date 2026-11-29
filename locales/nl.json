@@ -34,5 +34,7 @@
 	"last31Days": "vorige 31 dagen",
 	"this365Days": "afgelopen 365 dagen",
 	"last365Days": "vorige 365 dagen",
-	"countdown": "aftellen"
+	"countdown": "aftellen",
+	"timeline": "tijdlijn",
+	"timeline_blocks": "__count__ blokken"
 }
