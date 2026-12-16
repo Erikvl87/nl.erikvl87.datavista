@@ -154,5 +154,8 @@
   },
   "1.9.1": {
     "en": "Fixed device and capability icons not loading on Homey firmware older than 12.9.0, which also caused an error when the app started."
+  },
+  "1.10.0": {
+    "en": "Added a \"Show shading below lines\" option to the line chart widget to show plain lines without the gradient fill"
   }
 }
