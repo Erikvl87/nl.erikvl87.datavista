@@ -29,6 +29,7 @@ Currently the widget visualizes Homey insights.
 | **Y axis calculation method** | Pick **Full range**, **Interquartile Range (IQR)**, or **Force same axis** to control how the Y axis is calculated and whether a second axis appears. |
 | **Y-Axis minimum** | Optional lower bound for the Y axis. When set, the axis will not go below this value. If the data itself goes lower, the axis scales automatically. Leave empty for fully automatic scaling. |
 | **Y-Axis maximum** | Optional upper bound for the Y axis. When set, the axis will not go above this value. If the data itself goes higher, the axis scales automatically. Leave empty for fully automatic scaling. |
+| **Show shading below lines** | Fill the area below each line with a fading color. Turn it off to show plain lines, which makes overlapping series easier to read. The lines are drawn thinner when shading is off. On by default. |
 | **Hide legend** | Hide the legend (disables per-series toggles). |
 | **Legend font size** | Select **Small**, **Normal**, or **Large** for legend text. |
 | **Tooltip font size** | Select **Small**, **Normal**, **Large**, or **Extra large** for tooltip text. |

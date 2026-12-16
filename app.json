@@ -2173,6 +2173,15 @@
           "value": ""
         },
         {
+          "id": "showAreaShading",
+          "type": "checkbox",
+          "title": {
+            "en": "Show shading below lines",
+            "nl": "Toon arcering onder lijnen"
+          },
+          "value": true
+        },
+        {
           "id": "hideLegend",
           "type": "checkbox",
           "title": {

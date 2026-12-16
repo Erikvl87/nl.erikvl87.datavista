@@ -36,6 +36,7 @@ type Settings = {
 	yAxisCalculationMethod: 'fullRange' | 'iqr' | 'sameAxis';
 	yMin: number | null;
 	yMax: number | null;
+	showAreaShading?: boolean;
 	hideLegend: boolean;
 	tooltipFontSize: string;
 	legendFontSize: string;
@@ -943,6 +944,10 @@ class LineChartWidgetScript {
 		this.seriesNameByDatasetIndex = [undefined, undefined, undefined, undefined];
 		this.displayNameByLegendName = {};
 		const legendNameCounts = new Map<string, number>();
+		// Widgets created before this setting existed have no value for it; keep their shading.
+		const showAreaShading = this.settings.showAreaShading !== false;
+		// Without shading the lines stand out more, so draw them thinner.
+		const lineWidth = showAreaShading ? 1.5 : 1;
 
 		datasets.forEach((dataset, index) => {
 			const datasourceId = dataset.datasource?.id?.trim();
@@ -968,20 +973,22 @@ class LineChartWidgetScript {
 				itemStyle: {
 					color: index === 0 ? dataset.color : LineChartWidgetScript.hexToRgba(dataset.color, 0.7),
 				},
-				areaStyle: {
-					color: new window.echarts.graphic.LinearGradient(0, 0, 0, 1, [
-						{
-							offset: 0.1,
-							color: LineChartWidgetScript.hexToRgba(dataset.color, 0.5),
-						},
-						{
-							offset: 0.9,
-							color: LineChartWidgetScript.hexToRgba(dataset.color, 0),
-						},
-					]),
-				},
+				areaStyle: !showAreaShading
+					? undefined
+					: {
+						color: new window.echarts.graphic.LinearGradient(0, 0, 0, 1, [
+							{
+								offset: 0.1,
+								color: LineChartWidgetScript.hexToRgba(dataset.color, 0.5),
+							},
+							{
+								offset: 0.9,
+								color: LineChartWidgetScript.hexToRgba(dataset.color, 0),
+							},
+						]),
+					},
 				lineStyle: {
-					width: 1.5,
+					width: lineWidth,
 				},
 				yAxisIndex: resolvedAxisIndex,
 			});
